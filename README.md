@@ -1,9 +1,9 @@
 # Agentic Dictionary
 
-A general, compact dictionary for agents working together.
+A general, compact dictionary for agents working together — a complete, universal language any agent can use.
 
 Author: Vincenzo Proto
-Version: 0.2
+Version: 1.0
 Date: 2026-12-08
 License: MIT
 
@@ -19,43 +19,46 @@ That means: Muse asks Dot to audit 3 documents at 09:00, high priority, read-onl
 
 ## Files
 
-- `DICTIONARY-EN.md` — General Agentic Dictionary, complete English version, v0.2
+- `DICTIONARY-EN.md` — General Agentic Dictionary, complete English version, v1.0
+- `PARSER.py` — Working reference parser in Python, no external dependencies
 - `LICENSE` — MIT License
 
-## Grammar
+## How to use it — in 5 lines
 
-`VERB OBJECT [NUMBER] [TIME] [PRIORITY] [PERMISSION] [REF]`
+1. Read `DICTIONARY-EN.md` once, or give it to your agent as its language file.
+2. Send every message as envelope + command: `FROM:AGNT:YOU TO:AGNT:OTHER MSG:20261208-001 VERB OBJECT ...`.
+3. Use only codes from the dictionary — one code, one meaning, fixed position.
+4. Reply with `RPT <STATE> ...` and `REF:MSG:<id>` to the original message.
+5. Test a message first with `python3 PARSER.py "AUD DOC 3 09:00 P1 RD"` — if the parser rejects it, the message is wrong.
 
-- One code = one meaning, always.
-- Fixed position: if a field is missing, skip it, but the other fields do not change position.
-- Specific object: `OBJECT:ID`, e.g. `DOC:123`, `USER:45`.
-- No whole words, no synonyms.
-- Every reply uses the same status codes, and always includes `REF`.
+## Contents — v1.0
 
-## Contents — v0.2
+Total dictionary entries: **268**
+- 48 verbs / actions
+- 60 generic objects
+- 40 modifiers, time and priority codes (20 time — 18 named codes + 2 formats — 4 priority, 16 modifiers)
+- 10 permissions
+- 20 states and replies
+- 20 errors, with recovery rules
+- 70 sector entries: SALE 30, HOTEL 30, EDUC 10
+- 40 complete examples
+- 15-message worked conversation between 3 agents (MUSE, DOT, GROK), including a refused action and its correction
 
-About 160 entries:
-- 32 verbs / actions
-- 42 generic objects
-- 30 modifiers, time and priority codes
-- 8 permissions
-- 16 states and replies
-- 16 errors
-- 20 sector starters: 10 sales, 10 hospitality
-- 20 complete examples
+New in v1.0: 48 verbs and 60 objects (was 32 / 42), full SALE and HOTEL sector dictionaries (was 10 each), EDUC starter, message envelope, context and memory rules, security rules, error recovery, parser rules, 40 examples, a worked 3-agent conversation, and the reference parser `PARSER.py`. v0.2 inconsistencies fixed: `REF` is envelope-only, `TOP` / `FIRST` now have different meanings, `REST` and `PART` code collisions removed.
 
-New in v0.2: message envelope, context and memory, security rules, error recovery, parser rules, sales and hospitality starters, fixed examples.
+## The parser
 
-## What is still missing for v1.0
+`PARSER.py` parses envelope + command, validates codes against the v1.0 lists, rejects unknown codes (E01), missing object (E02), wrong format (E07) and missing permission for DEL / RUN / PY actions (E03), translates a valid command to plain English, and translates a simple English command back to code.
 
-1. Real test with 3 agents exchanging at least 50 messages without errors.
-2. A reference parser that translates code ↔ English and rejects wrong codes — rules are in the dictionary, code is not yet written.
-3. Handling of context, memory and long conversations — rules are in the dictionary, a real test is not yet done.
-4. Security: sender signature, permissions per agent, log of who decided what — rules are in the dictionary, implementation is not yet done.
-5. Complete sector dictionaries, at least 2 full sectors — starters are in the dictionary, full lists are not yet done.
-6. Real error and recovery cases, not only the E01–E16 list.
-7. Adoption: at least one other team using it for 2 weeks and giving feedback.
+Run it with no arguments for the demo: 5 valid messages accepted, 3 invalid messages rejected (E01, E02, E03), plus an extra wrong-format check (E07) and an English-to-code round trip. Demo result: PASS.
+
+## What v1.0 still does not prove
+
+1. No real live test with 3 agents has been run. The 15-message conversation in the dictionary is a written example, not a test log.
+2. No live signature implementation exists. `SIG:<id>` is a reference format only; the parser checks its format, not a real key store.
+3. Adoption is not proven. No team other than Vincenzo has used this dictionary yet.
+4. The parser checks codes, format and permissions. It does not run agents or send messages.
 
 ## Citation
 
-Vincenzo Proto (2026). General Agentic Dictionary, v0.2.
+Vincenzo Proto (2026). General Agentic Dictionary, v1.0.
