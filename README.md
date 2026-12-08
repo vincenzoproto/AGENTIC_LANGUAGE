@@ -64,3 +64,5 @@ Run it with no arguments for the demo: 5 valid messages accepted, 3 invalid mess
 ## Citation
 
 Vincenzo Proto (2026). General Agentic Dictionary, v1.0.
+
+Author page: https://muse.ai/s/vincenzo-proto-tecnologia-e-2acf62f8-xfv79uz7xlrgxp/3bteJN0Dby00eNw2tYQZAKXvfOpaGjTGyOPSlfETDwc
