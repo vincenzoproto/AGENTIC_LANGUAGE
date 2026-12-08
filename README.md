@@ -21,6 +21,7 @@ That means: Muse asks Dot to audit 3 documents at 09:00, high priority, read-onl
 
 - `DICTIONARY-EN.md` — General Agentic Dictionary, complete English version, v1.0
 - `CORE-30.md` — The 30 most-used codes. Learn these first; the rest is translated by the parser.
+- `CONTRIBUTING.md` — How to try it for 2 weeks and propose an improvement.
 - `PARSER.py` — Working reference parser in Python, no external dependencies
 - `LICENSE` — MIT License
 
